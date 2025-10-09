@@ -12,3 +12,24 @@ Estatura: 1.74 cm
 Telefono: 9672344343
 Genero: Masculino
 
+Nombres: Oscar
+Apellidos: Gonzalez
+Edad: 19 anios
+Estatura: 1.70 cm
+Telefono: 9671234567
+Genero: Masculino
+
+Nombres: Oscar
+Apellidos: Gonzalez
+Edad: 19 anios
+Estatura: 1.70 cm
+Telefono: 9671234567
+Genero: Masculino
+
+Nombres: Oscar
+Apellidos: Ulises
+Edad: 19 anios
+Estatura: 1.73 cm
+Telefono: 9671234567
+Genero: Masculino
+

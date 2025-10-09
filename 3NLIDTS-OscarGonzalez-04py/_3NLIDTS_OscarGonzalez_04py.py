@@ -2,6 +2,29 @@
 import tkinter as tk
 from tkinter import messagebox
 import re
+import  mysql.connector
+
+def insertarRegistro(nombre, apellido, edad, telefono, estatura, genero):
+    try: 
+        conexion= mysql.connector.connect(
+            host="localhost", 
+            user="root",
+            password="1234",
+            database="programacion_avanzada",
+            port="3306"
+            )
+        cursor= conexion.cursor()
+
+        StringQuery="INSERT INTO usuarios(Nombre, Apellidos,Telefono, Estatura, Edad, Genero) Values(%s,%s,%s,%s,%s,%s)"
+        valores= nombre, apellido, telefono, estatura, edad, genero
+        cursor.execute(StringQuery,valores)
+        conexion.commit()
+        cursor.close()
+        conexion.close()
+        messagebox.showinfo("Inserccin correcta ")
+        print("1")
+    except mysql.connector.Error as err:
+        messagebox.showerror("Error en la conexion", f"Error al insertar datos:{err}")
 #Oscar Ulises Gonzalez Mazariegos
 def guardar_datos():
     #obtener los datos de los campos de entrada
@@ -28,7 +51,7 @@ def guardar_datos():
         #guardar los datos en un archivo de texto
         with open("datos_usuario.txt", "a") as archivo:
             archivo.write(datos + "\n\n")
-
+            insertarRegistro(nombres, apellidos, telefono, estatura,edad,genero)
         #mostrar un mensaje con los datos guardados
         messagebox.showinfo("Informacion", "Datos guardados con exito: \n\n" + datos)
 
