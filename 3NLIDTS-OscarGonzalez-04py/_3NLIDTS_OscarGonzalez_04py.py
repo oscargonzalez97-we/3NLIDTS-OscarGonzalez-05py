@@ -21,7 +21,7 @@ def insertarRegistro(nombre, apellido, edad, telefono, estatura, genero):
         conexion.commit()
         cursor.close()
         conexion.close()
-        messagebox.showinfo("Inserccin correcta ")
+        messagebox.showinfo("Inserccion correcta ", "DAtos introducidos correctamente")
         print("1")
     except mysql.connector.Error as err:
         messagebox.showerror("Error en la conexion", f"Error al insertar datos:{err}")
